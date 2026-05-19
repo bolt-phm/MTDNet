@@ -1,0 +1,45 @@
+{
+  "experiment_name": "loosen_resnet1d_debug",
+  "task": "loosen16",
+  "dataset": {
+    "root": "F:/APG-Sim2Real-MTDNet/project/统一数据集_npy",
+    "subset": "真实松脱",
+    "window_len": 40960,
+    "stride": 40960,
+    "max_windows_per_file": 24,
+    "split": {
+      "strategy": "file_disjoint_by_class",
+      "train_ratio": 0.67,
+      "val_ratio": 0.16,
+      "test_ratio": 0.17
+    }
+  },
+  "preprocess": {
+    "normalization": "robust",
+    "resampling": {
+      "method": "adaptive_gradient",
+      "output_len": 4096,
+      "uniform_fraction": 0.35
+    }
+  },
+  "model": {
+    "name": "resnet1d",
+    "in_channels": 1,
+    "num_classes": 16,
+    "base_channels": 32,
+    "dropout": 0.1
+  },
+  "train": {
+    "seed": 2026,
+    "epochs": 3,
+    "batch_size": 32,
+    "num_workers": 0,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "amp": true,
+    "device": "cuda"
+  },
+  "output": {
+    "run_dir": "F:/APG-Sim2Real-MTDNet/project/runs/first_test/loosen_resnet1d_debug"
+  }
+}

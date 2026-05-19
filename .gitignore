@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments
+.venv/
+venv/
+env/
+.env
+
+# Experiment outputs
+project/runs/
+project/checkpoints/
+project/logs/
+
+# Large local datasets and simulation artifacts
+project/data/
+project/data2/
+project/prepared_data/
+project/统一数据集_npy/
+fangzhen/mph/
+fangzhen/export/
+*.mph
+*.npy
+*.pt
+*.pth
+*.pdf
+
+# Keep source code, configs, docs, and lightweight metadata under version control.
