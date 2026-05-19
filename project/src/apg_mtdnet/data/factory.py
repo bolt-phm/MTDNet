@@ -44,7 +44,13 @@ def _build_loosen_loaders(cfg: dict, transform: SignalTransform) -> tuple[dict[s
         )
         for split, pairs in split_files.items()
     }
-    meta = {"label_map": label_map, "split_files": {k: [(str(p), y) for p, y in v] for k, v in split_files.items()}}
+    meta = {
+        "task": cfg["task"],
+        "dataset_root": str(root),
+        "subset": subset,
+        "label_map": label_map,
+        "split_files": {k: [(str(p), y) for p, y in v] for k, v in split_files.items()},
+    }
     return _make_loaders(datasets, cfg), meta
 
 
@@ -80,7 +86,7 @@ def _build_fracture_loaders(cfg: dict, transform: SignalTransform) -> tuple[dict
         split: FractureArrayDataset(arrays_by_label, [rows_by_global[i] for i in indices], transform)
         for split, indices in split_indices.items()
     }
-    meta = {"label_map": name_to_label, "subset": subset}
+    meta = {"task": cfg["task"], "dataset_root": str(root), "subset": subset, "label_map": name_to_label}
     return _make_loaders(datasets, cfg), meta
 
 

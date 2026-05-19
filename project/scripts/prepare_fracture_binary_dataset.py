@@ -2,7 +2,7 @@
 """Prepare fracture/intact binary datasets in efficient NumPy format.
 
 This script converts:
-  1) real TXT samples under project/data2/{No,Yes}; and
+  1) real TXT samples under project/datasets/raw/fracture_real_txt/{No,Yes}; and
   2) COMSOL long CSV exports from fangzhen/mph/*.csv
 into windowed `.npy` arrays plus metadata CSV files.
 
@@ -248,10 +248,10 @@ def prepare_sim_data(fracture_csv: Optional[Path], intact_csv: Optional[Path], w
 def main() -> None:
     parser = argparse.ArgumentParser(description="Prepare real/simulation fracture binary data as .npy arrays.")
     parser.add_argument("--root", type=Path, default=Path(r"F:\APG-Sim2Real-MTDNet"))
-    parser.add_argument("--window-len", type=int, default=7000, help="Default 7000 to match project/data2 TXT samples.")
+    parser.add_argument("--window-len", type=int, default=7000, help="Default 7000 to match fracture_real_txt samples.")
     parser.add_argument("--stride", type=int, default=7000, help="Use 7000 for non-overlap; smaller values produce more windows.")
     parser.add_argument("--out", type=Path, default=None)
-    parser.add_argument("--real", action="store_true", help="Process project/data2 real TXT data.")
+    parser.add_argument("--real", action="store_true", help="Process project/datasets/raw/fracture_real_txt real TXT data.")
     parser.add_argument("--sim", action="store_true", help="Process COMSOL CSV data.")
     parser.add_argument("--fracture-csv", type=Path, default=None)
     parser.add_argument("--intact-csv", type=Path, default=None)
@@ -262,13 +262,13 @@ def main() -> None:
         args.real = True
         args.sim = True
 
-    out_dir = args.out or (args.root / "project" / "prepared_data" / f"fracture_binary_w{args.window_len}_s{args.stride}")
+    out_dir = args.out or (args.root / "project" / "datasets" / "processed" / "fracture_binary" / f"fracture_binary_w{args.window_len}_s{args.stride}")
     ensure_dir(out_dir)
 
     all_records: List[WindowRecord] = []
 
     if args.real:
-        real_records = prepare_real_data(args.root / "project" / "data2", args.window_len, args.stride)
+        real_records = prepare_real_data(args.root / "project" / "datasets" / "raw" / "fracture_real_txt", args.window_len, args.stride)
         write_dataset(out_dir, "real_data2", real_records)
         all_records.extend(real_records)
         print(f"[OK] wrote real_data2: {len(real_records)} windows")

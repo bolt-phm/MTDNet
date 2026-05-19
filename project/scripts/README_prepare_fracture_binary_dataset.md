@@ -1,21 +1,21 @@
-﻿# 断裂二分类数据转换脚本
+# Fracture Binary Dataset Preparation
 
-脚本：`prepare_fracture_binary_dataset.py`
+Script: `prepare_fracture_binary_dataset.py`
 
-用途：
+Purpose:
 
-1. 将真实数据 `project/data2/No`、`project/data2/Yes` 从 TXT 转为 `.npy`。
-2. 将 COMSOL 长时 CSV 按窗口切成样本，并保存为 `.npy`。
-3. 默认窗口长度为 7000，和真实 TXT 每条样本长度一致。
+1. Convert real fracture TXT samples under `project/datasets/raw/fracture_real_txt/{No,Yes}` to `.npy`.
+2. Convert COMSOL long CSV exports from `fangzhen/mph/*.csv` to windowed `.npy`.
+3. Use a default window length of 7000 to match the real fracture TXT samples.
 
-标签映射：
+Label mapping:
 
 ```text
 No / intact      -> 0
 Yes / fracture   -> 1
 ```
 
-推荐先生成仿真数据：
+Recommended simulation command:
 
 ```powershell
 python F:\APG-Sim2Real-MTDNet\project\scripts\prepare_fracture_binary_dataset.py `
@@ -27,7 +27,7 @@ python F:\APG-Sim2Real-MTDNet\project\scripts\prepare_fracture_binary_dataset.py
   --intact-csv F:\APG-Sim2Real-MTDNet\fangzhen\mph\实验数据3.csv
 ```
 
-生成真实数据：
+Recommended real-data command:
 
 ```powershell
 python F:\APG-Sim2Real-MTDNet\project\scripts\prepare_fracture_binary_dataset.py `
@@ -37,13 +37,13 @@ python F:\APG-Sim2Real-MTDNet\project\scripts\prepare_fracture_binary_dataset.py
   --stride 7000
 ```
 
-输出目录默认：
+Default output directory:
 
 ```text
-F:\APG-Sim2Real-MTDNet\project\prepared_data\fracture_binary_w7000_s7000
+F:\APG-Sim2Real-MTDNet\project\datasets\processed\fracture_binary\fracture_binary_w7000_s7000
 ```
 
-输出文件：
+Output files:
 
 ```text
 real_data2_X.npy
@@ -56,29 +56,18 @@ sim_comsol_metadata.csv
 sim_comsol_summary.json
 ```
 
-当前已生成结果：
+Current generated result:
 
 ```text
-输出目录：F:\APG-Sim2Real-MTDNet\project\prepared_data\fracture_binary_w7000_s7000
+real_data2:
+  X.shape = (20000, 7000), dtype = float32
+  y.shape = (20000,)
+  labels: 0 intact = 10000, 1 fracture = 10000
 
-真实数据 real_data2:
-X.shape = (20000, 7000), dtype = float32
-y.shape = (20000,)
-标签数量：0 未断裂 = 10000，1 断裂 = 10000
-
-COMSOL 仿真数据 sim_comsol:
-X.shape = (280, 7000), dtype = float32
-y.shape = (280,)
-标签数量：0 未断裂 = 140，1 断裂 = 140
+sim_comsol:
+  X.shape = (280, 7000), dtype = float32
+  y.shape = (280,)
+  labels: 0 intact = 140, 1 fracture = 140
 ```
 
-注意：未断裂 COMSOL 参数扫描中 10 组参数值完全相同，脚本已经按时间回到 0 的位置重新切组，因此不会把 10 组长时记录误连成 1 组。
-
-Python 读取示例：
-
-```python
-import numpy as np
-X = np.load(r"F:\APG-Sim2Real-MTDNet\project\prepared_data\fracture_binary_w7000_s7000\sim_comsol_X.npy", mmap_mode="r")
-y = np.load(r"F:\APG-Sim2Real-MTDNet\project\prepared_data\fracture_binary_w7000_s7000\sim_comsol_y.npy", mmap_mode="r")
-print(X.shape, y.shape)
-```
+Important: future COMSOL intact simulation should use a fixed baseline instead of parameter scanning. If class balancing is needed, use windows from the same fixed intact baseline record rather than changing intact simulation parameters.

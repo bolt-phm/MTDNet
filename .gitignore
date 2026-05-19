@@ -18,10 +18,9 @@ project/checkpoints/
 project/logs/
 
 # Large local datasets and simulation artifacts
-project/data/
-project/data2/
-project/prepared_data/
-project/统一数据集_npy/
+project/datasets/raw/
+project/datasets/processed/
+project/datasets/unified/
 fangzhen/mph/
 fangzhen/export/
 *.mph

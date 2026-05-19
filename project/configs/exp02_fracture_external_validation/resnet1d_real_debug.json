@@ -1,9 +1,9 @@
 {
-  "experiment_name": "fracture_resnet1d_debug",
+  "experiment_name": "exp02_fracture_real_resnet1d_debug",
   "task": "fracture_binary",
   "dataset": {
-    "root": "F:/APG-Sim2Real-MTDNet/project/统一数据集_npy",
-    "subset": "真实断裂",
+    "root": "F:/APG-Sim2Real-MTDNet/project/datasets/unified/npy",
+    "subset": "fracture_real",
     "split": {
       "strategy": "stratified_index",
       "train_ratio": 0.7,
@@ -37,6 +37,6 @@
     "device": "cuda"
   },
   "output": {
-    "run_dir": "F:/APG-Sim2Real-MTDNet/project/runs/first_test/fracture_resnet1d_debug"
+    "run_dir": "F:/APG-Sim2Real-MTDNet/project/runs/exp02_fracture_external_validation/resnet1d_real_debug"
   }
 }

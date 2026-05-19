@@ -1,9 +1,9 @@
 {
-  "experiment_name": "loosen_resnet1d_debug",
+  "experiment_name": "exp01_loosen_resnet1d_adaptive_debug",
   "task": "loosen16",
   "dataset": {
-    "root": "F:/APG-Sim2Real-MTDNet/project/统一数据集_npy",
-    "subset": "真实松脱",
+    "root": "F:/APG-Sim2Real-MTDNet/project/datasets/unified/npy",
+    "subset": "loosen_real",
     "window_len": 40960,
     "stride": 40960,
     "max_windows_per_file": 24,
@@ -40,6 +40,6 @@
     "device": "cuda"
   },
   "output": {
-    "run_dir": "F:/APG-Sim2Real-MTDNet/project/runs/first_test/loosen_resnet1d_debug"
+    "run_dir": "F:/APG-Sim2Real-MTDNet/project/runs/exp01_loosen_baseline/resnet1d_adaptive_debug"
   }
 }
